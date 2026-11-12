@@ -10,15 +10,22 @@
 
 ;; # The world
 
-(def init-rooms
-  {:foyer {:desc "The walls are freshly painted but do not have any pictures.  You get the feeling it was just created for a game or something."
-           :title "in the foyer"
-           :dir {:south :grue-pen}
-           :contents #{:raw-egg}}
-   :grue-pen {:desc "It is very dark.  You are about to be eaten by a grue."
-              :title "in the grue pen"
-              :dir {:north :foyer}
-              :contents #{}}})
+(def init-locations
+  {:ocean {:desc ""
+           :title "on the shore of an ocean"
+           :contents #{:charybdis :shard1 :potion1}}
+   :forest {:desc ""
+            :title "in the forest"
+            :contents #{:giant_owl :shard2 :potion2}}
+   :field {:desc ""
+           :title "in the field"
+           :contents #{:griffin :shard3 :potion3}}}
+  :mountain {:desc ""
+             :title "in the mountain"
+             :contents #{:chimera :shard4 :potion4}}
+  :castle {:desc ""
+           :title "in the castle"
+           :contents #{:dark_sorc}})
 
 (def init-items
   {:raw-egg {:desc "This is a raw egg.  You probably want to cook it before eating it."
@@ -31,7 +38,7 @@
    :seen #{}})
 
 (def init-state
-  {:rooms init-rooms
+  {:rooms init-locations
    :items init-items
    :adventurer init-adventurer})
 
