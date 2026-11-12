@@ -28,8 +28,24 @@
            :contents #{:dark_sorc}}})
 
 (def init-items
-  {:raw-egg {:desc "This is a raw egg.  You probably want to cook it before eating it."
-             :name "a raw egg"}})
+  {:shard1 {:desc "First shard of sword"
+             :name ""}
+   :shard2 {:desc "Second shard of sword"
+            :name ""}
+   :shard3 {:desc "Third shard of sword"
+            :name ""}
+   :shard4 {:desc "Final shard of sword"
+            :name ""}
+   
+   :potion1 {:desc ""
+            :name ""}
+   :potion2 {:desc ""
+             :name ""}
+   :potion3 {:desc ""
+             :name ""}
+   :potion4 {:desc ""
+             :name ""}
+   })
 
 (def init-adventurer
   {:location :foyer
@@ -68,16 +84,6 @@
     (println)
     (update-in state [:adventurer :seen] conj location)))
 
-(defn go
-  "Move in direction dir, if there is an exit that way."
-  [state dir]
-  (let [location (get-in state [:adventurer :location])
-        dest (get-in state [:rooms location :dir dir])]
-    (if (nil? dest)
-      (do (println "You can't go that way.")
-          state)
-      (assoc-in state [:adventurer :location] dest))))
-
 (defn quit [state]
   (println "Goodbye!")
   (assoc state :done true))
@@ -88,10 +94,6 @@
   "Given a state and a canonicalized command, carry it out and return the new state."
   [state command]
   (match command
-    [:north]       (go state :north)
-    [:go :north]   (go state :north)
-    [:south]       (go state :south)
-    [:go :south]   (go state :south)
     ;; TODO: n/s/e/w, east, west, look, examine, inventory, take, drop, ...
     [:quit]        (quit state)
     :else          (do (println "I don't understand.") state)))
