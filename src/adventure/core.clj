@@ -19,13 +19,13 @@
             :contents #{:giant_owl :shard2 :potion2}}
    :field {:desc ""
            :title "in the field"
-           :contents #{:griffin :shard3 :potion3}}}
+           :contents #{:griffin :shard3 :potion3}}
   :mountain {:desc ""
              :title "in the mountain"
              :contents #{:chimera :shard4 :potion4}}
   :castle {:desc ""
            :title "in the castle"
-           :contents #{:dark_sorc}})
+           :contents #{:dark_sorc}}})
 
 (def init-items
   {:raw-egg {:desc "This is a raw egg.  You probably want to cook it before eating it."
