@@ -70,10 +70,12 @@
    :potion4 {:desc "Gem like berries in various shades of blue and purple. Just looking at them is mesmerizing."
              :name "porcelin berries"}
    
-   :boobytrap1 {:desc ""
-                :name ""}
-   :boobytrap2 {:desc ""
-                :name ""}
+   :boobytrap1 {:desc "You notice a pattern on the stones in front of you. Do you want to keep moving forward or throw a nearby stone?"
+                :name "poison gas"}
+   :boobytrap2 {:desc "You hit a dead end. On the wall in front of you is the inscription, 'In case you forget,
+                       tap 3 to the top and 4 to left'. Next to the words is a grid of 20 stones with a mark in the center. What
+                       stone do you want to tap (Type 2 numbers, the first being the column and the second being the row)"
+                :name "walls close in"}
    })
 
 (def init-adventurer
