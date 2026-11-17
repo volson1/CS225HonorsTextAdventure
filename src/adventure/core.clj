@@ -48,23 +48,27 @@
              :contents #{:darksorcerer}}})
 
 (def init-items
-  {:shard1 {:desc "First shard of sword"
-             :name ""}
-   :shard2 {:desc "Second shard of sword"
-            :name ""}
-   :shard3 {:desc "Third shard of sword"
-            :name ""}
-   :shard4 {:desc "Final shard of sword"
-            :name ""}
+  {:shard1 {:desc "An intricately designed hilt, with loops of metal that is suprisingly comfortable to hold."
+             :name "hilt of sword"}
+   :shard2 {:desc "An iron crossguard in the shape of raven's wings."
+            :name "crossguard of sword"}
+   :shard3 {:desc "A long shard of metal with a double edge. Abruptly cut off, with no point. On the blade you can read
+                   'With this sword'"
+            :name "middle of the blade"}
+   :shard4 {:desc "The second half of the blade tipped with a wickedly sharp point. You can now read the full inscription 
+                   'With this sword victory is imminent'."
+            :name "final piece of blade"}
    
-   :potion1 {:desc ""
-            :name ""}
-   :potion2 {:desc ""
-             :name ""}
-   :potion3 {:desc ""
-             :name ""}
-   :potion4 {:desc ""
-             :name ""}
+   :potion1 {:desc "A light green algae with a long thin, stem and leaves that grow outwards in a pinwheel fashion. 
+                    They are angled to form a wineglass shape."
+            :name "mermaid's wine glass"}
+   :potion2 {:desc "A mushroom with a white stem and a long, brown cap that looks honeycombed."
+             :name "morels mushroom"}
+   :potion3 {:desc "A deep purple, orchid like flower. It's petals are arranged such that it looks like a bat and it has thin strands growing 
+                    from its center that look like whiskers."
+             :name "black bat flower"}
+   :potion4 {:desc "Gem like berries in various shades of blue and purple. Just looking at them is mesmerizing."
+             :name "porcelin berries"}
    
    :boobytrap1 {:desc ""
                 :name ""}
