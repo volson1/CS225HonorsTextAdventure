@@ -37,13 +37,18 @@
   :mountain {:desc ""
              :title "in the mountain"
              :contents #{:chimera :shard4 :potion4}}
-  :castle1 {:desc ""
+  :castle1 {:desc "You walk through the door of the castle and enter a large, elaborate foyer. Crystal chandeliers fill the ceiling
+                   and the black wallpaper is accented with gold and jewels. The marble floor beneath you echoes with your
+                   footsteps. You walk up the spiraling staircase in the center of the room."
            :title "in the entrance of the castle"
            :contents #{:boobytrap1}}
-   :castle2 {:desc ""
+   :castle2 {:desc "You ascend step after step, the staircase slowly narrowing until you can barely make your way up. Finally 
+                    you reach a landing."
              :title "in the middle of the castle"
              :contents #{:boobytrap2}}
-   :castle3 {:desc ""
+   :castle3 {:desc "The wall opens up in front of you to display a dark, misty corridor. As you walk across, you hear strange noises, pops
+                    and sudden bangs. Once you reach the end, you enter a lavish room with spellbooks strewn across mahogany tables and
+                    a tall man standing in front of a roaring green-blue fire. He turns to face you and tilts his head. 'Ah, there you are.'"
              :title "in the heart of the castle"
              :contents #{:darksorcerer}}})
 
@@ -72,7 +77,7 @@
    
    :boobytrap1 {:desc "You notice a pattern on the stones in front of you. Do you want to keep moving forward or throw a nearby stone?"
                 :name "poison gas"}
-   :boobytrap2 {:desc "You hit a dead end. On the wall in front of you is the inscription, 'In case you forget,
+   :boobytrap2 {:desc "You are at a dead end. On the wall in front of you is the inscription, 'In case you forget,
                        tap 3 to the top and 4 to left'. Next to the words is a grid of 20 stones with a mark in the center. What
                        stone do you want to tap (Type 2 numbers, the first being the column and the second being the row)"
                 :name "walls close in"}
