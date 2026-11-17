@@ -11,9 +11,20 @@
 ;; # The world
 
 (def init-locations
-  {:starting {:desc ""
-              :title ""
-              :contents #{:explainer}}
+  {:starting {:desc "You are standing in a busy market. Everyone around you is chatting cheerfully. Suddenly, screaming starts.
+                     You turn around and see the person in front of you slowly turning to stone. You look around wildly and see that
+                     everyone around you is turning to stone. You look down at yourself and see you are unchanged. A bright flash 
+                     blinds you for a few seconds. Once you recover you see an old man in front of you. He says, 'As you can see,
+                     we are under a dark spell. And you are the only one who can save us all.' You notice the tips of the old
+                     man's fingers turning to stone. A bow and arrow suddenly appears in your hands along with a map. The old man says, 
+                     'A dark sorcerer has cursed this land and you will need to brew a potion to break this spell and forge a weapon to 
+                     kill the sorcerer so he never harms us again.' The mouth of old man, was then covered in stone. He gives you one 
+                     last look before closing his eyes. The stone slowly covers him completely. You look down at the objects in
+                     your hand. You suppose you are now on a quest. You see the first location on the map is an ocean. Do you want to
+                     go there?"
+              :title "in a busy market"
+              :contents #{}}
+   
    :ocean {:desc ""
            :title "on the shore of an ocean"
            :contents #{:charybdis :shard1 :potion1}}
@@ -54,6 +65,7 @@
              :name ""}
    :potion4 {:desc ""
              :name ""}
+   
    :boobytrap1 {:desc ""
                 :name ""}
    :boobytrap2 {:desc ""
