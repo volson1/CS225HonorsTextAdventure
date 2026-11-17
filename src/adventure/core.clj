@@ -11,7 +11,10 @@
 ;; # The world
 
 (def init-locations
-  {:ocean {:desc ""
+  {:starting {:desc ""
+              :title ""
+              :contents #{:explainer}}
+   :ocean {:desc ""
            :title "on the shore of an ocean"
            :contents #{:charybdis :shard1 :potion1}}
    :forest {:desc ""
@@ -23,9 +26,15 @@
   :mountain {:desc ""
              :title "in the mountain"
              :contents #{:chimera :shard4 :potion4}}
-  :castle {:desc ""
-           :title "in the castle"
-           :contents #{:dark_sorc}}})
+  :castle1 {:desc ""
+           :title "in the entrance of the castle"
+           :contents #{:boobytrap1}}
+   :castle2 {:desc ""
+             :title "in the middle of the castle"
+             :contents #{:boobytrap2}}
+   :castle3 {:desc ""
+             :title "in the heart of the castle"
+             :contents #{:darksorcerer}}})
 
 (def init-items
   {:shard1 {:desc "First shard of sword"
@@ -45,6 +54,10 @@
              :name ""}
    :potion4 {:desc ""
              :name ""}
+   :boobytrap1 {:desc ""
+                :name ""}
+   :boobytrap2 {:desc ""
+                :name ""}
    })
 
 (def init-adventurer
