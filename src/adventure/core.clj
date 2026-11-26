@@ -28,13 +28,21 @@
    :ocean {:desc ""
            :title "on the shore of an ocean"
            :contents #{:charybdis :shard1 :potion1}}
-   :forest {:desc ""
+   :forest {:desc "You enter a large forest. The trees tower over you and the dark green leaves form a shadowy canopy above you. As you walk
+                   towards the area marked on the map, you hear the low hum of insects and rustle of small animals. You start to feel 
+                   yourself gradually descending. At first you think this is because the ground is at a downward angle. But when you
+                   look down you see that you are now ankle deep in dirt that suddenly seems thick and muddy. You try to keep going
+                   but after a short while, you can't move any farther. You feel yourself slowly sinking down, down, down..."
             :title "in the forest"
             :contents #{:giant_owl :shard2 :potion2}}
    :field {:desc ""
            :title "in the field"
            :contents #{:griffin :shard3 :potion3}}
-  :mountain {:desc ""
+  :mountain {:desc "You reach the base of a snow-topped mountain, with little wildlife and light gray stone. You look up at the 
+                    sky-scraping peak and begin to hike upwards. As you walk, the terrain becomes tougher, causing you to
+                    have to climb in some places, walk more carefully in others. You then reach a chasm that splits one part of the 
+                    mountain from the other. Connecting the two slabs of rock is a long, narrow bridge. It sways slowly with the wind,
+                    creaking eerily. Do you want to cross the bridge?"
              :title "in the mountain"
              :contents #{:chimera :shard4 :potion4}}
   :castle1 {:desc "You walk through the door of the castle and enter a large, elaborate foyer. Crystal chandeliers fill the ceiling
@@ -50,7 +58,7 @@
                     and sudden bangs. Once you reach the end, you enter a lavish room with spellbooks strewn across mahogany tables and
                     a tall man standing in front of a roaring green-blue fire. He turns to face you and tilts his head. 'Ah, there you are.'"
              :title "in the heart of the castle"
-             :contents #{:darksorcerer}}})
+             :contents #{:dark_sorcerer}}})
 
 (def init-items
   {:shard1 {:desc "An intricately designed hilt, with loops of metal that is suprisingly comfortable to hold."
@@ -83,8 +91,28 @@
                 :name "walls close in"}
    })
 
+(def init-monsters
+  {:charybdis {:desc ""
+               :name "charybdis"}
+   :giant_owl {:desc "You suddenly feel a faint breeze and look up. To your shock, a giant owl is flying straight towards you, lightning 
+                      fast yet barely making a whisper of sound. Its large, sienna-brown wings span more than your height and its round 
+                      face is dominated by wide, yellow eyes. The owl's beak is narrow and razor sharp and its talons glint like knives."
+               :name "giant owl"}
+   :griffin {:desc ""
+             :name "griffin"}
+   :chimera {:desc "A clack of sharp nails echoes through the barren mountain and you see a massive beast prowling towards you.
+                    As it comes fully out from behind a stone ledge, you notice it has a lion-like body, yellow and furred,
+                    with large paws tipped with the piercing claws you heard earlier. Towards the head, the fur gradually fades
+                    to an off-white color. At the neck, instead of a lion's head, there is the head of a goat, with large curved horns 
+                    and eerie yellow eyes with horizontal pupils. Large horns curve out from its skull ending in razor-sharp tips. The
+                    beast swishes its scaly and green tail and you see the diamond-shaped head of a snake at the end. The serpent has
+                    narrow, vertical pupils and you glimpse long, pointed fangs as it flicks its forked tongue."
+             :name "chimera"}
+   :dark_sorcerer {:desc ""
+                   :name "dark_sorcerer"}})
+
 (def init-adventurer
-  {:location :foyer
+  {:location :starting
    :inventory #{}
    :tick 0
    :seen #{}})
