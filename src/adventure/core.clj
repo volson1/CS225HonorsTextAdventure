@@ -25,7 +25,13 @@
               :title "in a busy market"
               :contents #{}}
    
-   :ocean {:desc ""
+   :ocean {:desc "As you come over a hill you finally see the shimmering ocean expanding before you. The days of travel have finally paid
+                  off as your boat comes into view. You ready the ship lower the sails and start on your way, heading for the island marked on the map.
+                  The sun shines warmly and you tip your head up into it and smell the salty air as you begin to pick up speed. Eventually you approach the 
+                  island, and see that there is only one way to shore, you have to sail through a narrow passage between two cliffs. You orient 
+                  the ship in the right direction when suddenly a whirlpool begins to form in front of you, growing rapidly. You hear water rushing
+                  louder and louder."
+            
            :title "on the shore of an ocean"
            :contents #{:charybdis :shard1 :potion1}}
    :forest {:desc "You enter a large forest. The trees tower over you and the dark green leaves form a shadowy canopy above you. As you walk
@@ -35,7 +41,11 @@
                    but after a short while, you can't move any farther. You feel yourself slowly sinking down, down, down..."
             :title "in the forest"
             :contents #{:giant_owl :shard2 :potion2}}
-   :field {:desc ""
+   :field {:desc "You make your way into a giant plain, grass and wildflowers growing past your knees and stretching as far as the eye
+                  can see. You set your sights on the edge of the horizon, knowing you have a long walk ahead of you. At least it's pretty,
+                  you stretch out your hand and brush it through the grass as you move. You loose track of time as you walk through the seemingly 
+                  endless prairie. When you notice something above grass height up ahead there is a rush of exciment, finally! Something different!
+                  But then you notice it's moving towards you..."
            :title "in the field"
            :contents #{:griffin :shard3 :potion3}}
   :mountain {:desc "You reach the base of a snow-topped mountain, with little wildlife and light gray stone. You look up at the 
@@ -92,13 +102,17 @@
    })
 
 (def init-monsters
-  {:charybdis {:desc ""
+  {:charybdis {:desc "You get a glimpse of the source of the whirlpool and only become more horrified. There is a giant mouth sucking in
+                      tons of ocean water. The gapping hole into the throat is surrounded on all sides by vicious, seaweed covered teeth,
+                      bigger than your entire body. Your ship is getting pulled with the massive tides towards the monster's mouth."
                :name "charybdis"}
    :giant_owl {:desc "You suddenly feel a faint breeze and look up. To your shock, a giant owl is flying straight towards you, lightning 
                       fast yet barely making a whisper of sound. Its large, sienna-brown wings span more than your height and its round 
                       face is dominated by wide, yellow eyes. The owl's beak is narrow and razor sharp and its talons glint like knives."
                :name "giant owl"}
-   :griffin {:desc ""
+   :griffin {:desc "The creature flaps its wings with mighty thumps. You see the sharpness of its eagles beak and talons. As it gets
+                    closer and closer you see it's not just a massive eagle. The back half of the creature is a lion, with powerful hind legs.
+                    It swoops down to approach you."
              :name "griffin"}
    :chimera {:desc "A clack of sharp nails echoes through the barren mountain and you see a massive beast prowling towards you.
                     As it comes fully out from behind a stone ledge, you notice it has a lion-like body, yellow and furred,
