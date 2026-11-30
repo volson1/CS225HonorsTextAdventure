@@ -167,13 +167,27 @@
   (println "Goodbye!")
   (assoc state :done true))
 
+(defn examine [object]
+  (print (-> object :name))
+  (print " ")
+  (println (-> object :desc)))
+
+(defn drop [state object]
+  (print (-> object :name))
+  (print " dropped")
+  (disj (-> state :adventurer :inventory) object))
+
 ;; # Dispatch
 
 (defn respond
   "Given a state and a canonicalized command, carry it out and return the new state."
   [state command]
-  (match command
+  (match (first command)
     ;; TODO: n/s/e/w, east, west, look, examine, inventory, take, drop, ...
+    [:examine] (examine (rest command))
+    [:take] (game_take state (rest command))
+    [:drop] (drop state (rest command))
+    [:inventory] (inventory state)
     [:quit]        (quit state)
     :else          (do (println "I don't understand.") state)))
 
