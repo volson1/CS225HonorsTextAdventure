@@ -134,7 +134,8 @@
 (def init-state
   {:rooms init-locations
    :items init-items
-   :adventurer init-adventurer})
+   :adventurer init-adventurer
+   :monsters init-monsters})
 
 ;; # Parsing
 
