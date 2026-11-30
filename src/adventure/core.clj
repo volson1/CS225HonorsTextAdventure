@@ -20,10 +20,11 @@
                      'A dark sorcerer has cursed this land and you will need to brew a potion to break this spell and forge a weapon to 
                      kill the sorcerer so he never harms us again.' The mouth of old man, was then covered in stone. He gives you one 
                      last look before closing his eyes. The stone slowly covers him completely. You look down at the objects in
-                     your hand. You suppose you are now on a quest. You see the first location on the map is an ocean. Do you want to
-                     go there?"
+                     your hand. You suppose you are now on a quest. You see the first location on the map is an ocean. Type next to continue
+                     to the ocean."
               :title "in a busy market"
-              :contents #{}}
+              :contents #{}
+              :next :ocean}
    
    :ocean {:desc "As you come over a hill you finally see the shimmering ocean expanding before you. The days of travel have finally paid
                   off as your boat comes into view. You ready the ship lower the sails and start on your way, heading for the island marked on the map.
@@ -33,42 +34,49 @@
                   louder and louder."
             
            :title "on the shore of an ocean"
-           :contents #{:charybdis :shard1 :potion1}}
+           :contents #{:charybdis :shard1 :potion1}
+           :next :forest}
    :forest {:desc "You enter a large forest. The trees tower over you and the dark green leaves form a shadowy canopy above you. As you walk
                    towards the area marked on the map, you hear the low hum of insects and rustle of small animals. You start to feel 
                    yourself gradually descending. At first you think this is because the ground is at a downward angle. But when you
                    look down you see that you are now ankle deep in dirt that suddenly seems thick and muddy. You try to keep going
                    but after a short while, you can't move any farther. You feel yourself slowly sinking down, down, down..."
             :title "in the forest"
-            :contents #{:giant_owl :shard2 :potion2}}
+            :contents #{:giant_owl :shard2 :potion2}
+            :next :field}
    :field {:desc "You make your way into a giant plain, grass and wildflowers growing past your knees and stretching as far as the eye
                   can see. You set your sights on the edge of the horizon, knowing you have a long walk ahead of you. At least it's pretty,
                   you stretch out your hand and brush it through the grass as you move. You loose track of time as you walk through the seemingly 
                   endless prairie. When you notice something above grass height up ahead there is a rush of exciment, finally! Something different!
                   But then you notice it's moving towards you..."
            :title "in the field"
-           :contents #{:griffin :shard3 :potion3}}
+           :contents #{:griffin :shard3 :potion3}
+           :next :mountain}
   :mountain {:desc "You reach the base of a snow-topped mountain, with little wildlife and light gray stone. You look up at the 
                     sky-scraping peak and begin to hike upwards. As you walk, the terrain becomes tougher, causing you to
                     have to climb in some places, walk more carefully in others. You then reach a chasm that splits one part of the 
                     mountain from the other. Connecting the two slabs of rock is a long, narrow bridge. It sways slowly with the wind,
                     creaking eerily. Do you want to cross the bridge?"
              :title "in the mountain"
-             :contents #{:chimera :shard4 :potion4}}
+             :contents #{:chimera :shard4 :potion4}
+             :next :castle1}
   :castle1 {:desc "You walk through the door of the castle and enter a large, elaborate foyer. Crystal chandeliers fill the ceiling
                    and the black wallpaper is accented with gold and jewels. The marble floor beneath you echoes with your
                    footsteps. You walk up the spiraling staircase in the center of the room."
            :title "in the entrance of the castle"
-           :contents #{:boobytrap1}}
+           :contents #{:boobytrap1} 
+            :next :castle2}
    :castle2 {:desc "You ascend step after step, the staircase slowly narrowing until you can barely make your way up. Finally 
                     you reach a landing."
              :title "in the middle of the castle"
-             :contents #{:boobytrap2}}
+             :contents #{:boobytrap2}
+             :next :castle3}
    :castle3 {:desc "The wall opens up in front of you to display a dark, misty corridor. As you walk across, you hear strange noises, pops
                     and sudden bangs. Once you reach the end, you enter a lavish room with spellbooks strewn across mahogany tables and
                     a tall man standing in front of a roaring green-blue fire. He turns to face you and tilts his head. 'Ah, there you are.'"
              :title "in the heart of the castle"
-             :contents #{:dark_sorcerer}}})
+             :contents #{:dark_sorcerer}
+             :next nil}})
 
 (def init-items
   {:shard1 {:desc "An intricately designed hilt, with loops of metal that is suprisingly comfortable to hold."
@@ -176,6 +184,7 @@
   (print (-> object :name))
   (print " dropped")
   (disj (-> state :adventurer :inventory) object))
+
 (defn game_take [state obj]
   (conj (-> state :adventurer :inventory) obj))
 
@@ -211,7 +220,9 @@
           line (read-line)]
       (if (nil? line)                   ; end of input (Ctrl+D)
         (quit state)
-        (let [new-state (respond state (canonicalize line))]
-          (when-not (:done new-state)
-            (recur (update-in new-state [:adventurer :tick] inc))))))))
 
+        (println (-> (first (-> state :rooms)) :desc)
+        (let [new-state (respond state (canonicalize line))]
+          (when-not (:done new-state) (
+                                       
+              (recur (update-in new-state [:adventurer :tick] inc))))))))))
