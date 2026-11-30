@@ -167,6 +167,9 @@
   (println "Goodbye!")
   (assoc state :done true))
 
+(defn game_take [state obj]
+  (conj (-> state :adventurer :inventory) obj))
+
 ;; # Dispatch
 
 (defn respond
@@ -175,6 +178,7 @@
   (match command
     ;; TODO: n/s/e/w, east, west, look, examine, inventory, take, drop, ...
     [:quit]        (quit state)
+
     :else          (do (println "I don't understand.") state)))
 
 ;; # Main loop
