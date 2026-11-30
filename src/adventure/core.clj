@@ -170,6 +170,10 @@
 (defn game_take [state obj]
   (conj (-> state :adventurer :inventory) obj))
 
+(defn inventory [state]
+  (doseq [item (-> state :adventurer :inventory)]
+    (println (-> item :name) " " (-> item :desc))))
+
 ;; # Dispatch
 
 (defn respond
@@ -197,3 +201,4 @@
         (let [new-state (respond state (canonicalize line))]
           (when-not (:done new-state)
             (recur (update-in new-state [:adventurer :tick] inc))))))))
+
