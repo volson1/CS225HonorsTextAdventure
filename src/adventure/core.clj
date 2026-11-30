@@ -176,6 +176,12 @@
   (print (-> object :name))
   (print " dropped")
   (disj (-> state :adventurer :inventory) object))
+(defn game_take [state obj]
+  (conj (-> state :adventurer :inventory) obj))
+
+(defn inventory [state]
+  (doseq [item (-> state :adventurer :inventory)]
+    (println (-> item :name) " " (-> item :desc))))
 
 ;; # Dispatch
 
@@ -189,6 +195,7 @@
     [:drop] (drop state (rest command))
     [:inventory] (inventory state)
     [:quit]        (quit state)
+
     :else          (do (println "I don't understand.") state)))
 
 ;; # Main loop
@@ -207,3 +214,4 @@
         (let [new-state (respond state (canonicalize line))]
           (when-not (:done new-state)
             (recur (update-in new-state [:adventurer :tick] inc))))))))
+
