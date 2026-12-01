@@ -34,7 +34,8 @@
                   louder and louder."
             
            :title "on the shore of an ocean"
-           :contents #{:charybdis :shard1 :potion1}
+           :contents #{:shard1 :potion1}
+           :monster :charybdis
            :next :forest}
    :forest {:desc "You enter a large forest. The trees tower over you and the dark green leaves form a shadowy canopy above you. As you walk
                    towards the area marked on the map, you hear the low hum of insects and rustle of small animals. You start to feel 
@@ -43,6 +44,7 @@
                    but after a short while, you can't move any farther. You feel yourself slowly sinking down, down, down..."
             :title "in the forest"
             :contents #{:giant_owl :shard2 :potion2}
+            :monster :giant_owl
             :next :field}
    :field {:desc "You make your way into a giant plain, grass and wildflowers growing past your knees and stretching as far as the eye
                   can see. You set your sights on the edge of the horizon, knowing you have a long walk ahead of you. At least it's pretty,
@@ -50,7 +52,8 @@
                   endless prairie. When you notice something above grass height up ahead there is a rush of exciment, finally! Something different!
                   But then you notice it's moving towards you..."
            :title "in the field"
-           :contents #{:griffin :shard3 :potion3}
+           :contents #{:shard3 :potion3}
+           :monster :griffin
            :next :mountain}
   :mountain {:desc "You reach the base of a snow-topped mountain, with little wildlife and light gray stone. You look up at the 
                     sky-scraping peak and begin to hike upwards. As you walk, the terrain becomes tougher, causing you to
@@ -58,24 +61,25 @@
                     mountain from the other. Connecting the two slabs of rock is a long, narrow bridge. It sways slowly with the wind,
                     creaking eerily. Do you want to cross the bridge?"
              :title "in the mountain"
-             :contents #{:chimera :shard4 :potion4}
+             :contents #{:shard4 :potion4}
+             :monster :chimera
              :next :castle1}
   :castle1 {:desc "You walk through the door of the castle and enter a large, elaborate foyer. Crystal chandeliers fill the ceiling
                    and the black wallpaper is accented with gold and jewels. The marble floor beneath you echoes with your
                    footsteps. You walk up the spiraling staircase in the center of the room."
            :title "in the entrance of the castle"
-           :contents #{:boobytrap1} 
+           :trap #{:boobytrap1} 
             :next :castle2}
    :castle2 {:desc "You ascend step after step, the staircase slowly narrowing until you can barely make your way up. Finally 
                     you reach a landing."
              :title "in the middle of the castle"
-             :contents #{:boobytrap2}
+             :trap #{:boobytrap2}
              :next :castle3}
    :castle3 {:desc "The wall opens up in front of you to display a dark, misty corridor. As you walk across, you hear strange noises, pops
                     and sudden bangs. Once you reach the end, you enter a lavish room with spellbooks strewn across mahogany tables and
                     a tall man standing in front of a roaring green-blue fire. He turns to face you and tilts his head. 'Ah, there you are.'"
              :title "in the heart of the castle"
-             :contents #{:dark_sorcerer}
+             :monster :dark_sorcerer
              :next nil}})
 
 (def init-items
@@ -167,9 +171,11 @@
         room (get-in state [:rooms location])]
     (print (str "You are " (:title room) "."))
     (when-not (contains? (get-in state [:adventurer :seen]) location)
-      (print (str " " (:desc room))))
+      (println (str " " (:desc room))) 
+      (when-not (nil? (:monster room)) 
+        (print (str " " (get-in state [:monsters (:monster room) :desc]))))
     (println)
-    (update-in state [:adventurer :seen] conj location)))
+    (update-in state [:adventurer :seen] conj location))))
 
 (defn quit [state]
   (println "Goodbye!")
@@ -192,18 +198,22 @@
   (doseq [item (-> state :adventurer :inventory)]
     (println (-> item :name) " " (-> item :desc))))
 
+(defn next_state [state] 
+  (assoc-in state [:adventurer :location] (get-in state [:rooms (-> state :adventurer :location) :next])))
+
 ;; # Dispatch
 
 (defn respond
   "Given a state and a canonicalized command, carry it out and return the new state."
   [state command]
-  (match (first command)
-    ;; TODO: n/s/e/w, east, west, look, examine, inventory, take, drop, ...
-    [:examine] (examine (rest command))
-    [:take] (game_take state (rest command))
-    [:drop] (drop state (rest command))
+  
+  (match command
+    [:examine & args] (examine args)
+    [:take & args] (game_take state args)
+    [:drop & args] (drop state args)
     [:inventory] (inventory state)
     [:quit]        (quit state)
+    [:next] (next_state state)
 
     :else          (do (println "I don't understand.") state)))
 
@@ -221,7 +231,10 @@
       (if (nil? line)                   ; end of input (Ctrl+D)
         (quit state)
         
+        
         (let [new-state (respond state (canonicalize line))]
-          (println (-> (first (-> state :rooms)) :desc))
-          (when-not (:done new-state) 
+          
+          (when-not (:done new-state)
             (recur (update-in new-state [:adventurer :tick] inc))))))))
+
+(-main)
