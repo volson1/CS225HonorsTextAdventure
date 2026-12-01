@@ -220,9 +220,8 @@
           line (read-line)]
       (if (nil? line)                   ; end of input (Ctrl+D)
         (quit state)
-
-        (println (-> (first (-> state :rooms)) :desc)
+        
         (let [new-state (respond state (canonicalize line))]
-          (when-not (:done new-state) (
-                                       
-              (recur (update-in new-state [:adventurer :tick] inc))))))))))
+          (println (-> (first (-> state :rooms)) :desc))
+          (when-not (:done new-state) 
+            (recur (update-in new-state [:adventurer :tick] inc))))))))
