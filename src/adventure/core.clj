@@ -191,6 +191,11 @@
     (println)
     (update-in state [:adventurer :seen] conj location))))
 
+(defn riddler
+  [monster]
+  (print (str " " (get-in monster [:riddle])))
+  (let [line (read-line)]))
+
 (defn quit [state]
   (println "Goodbye!")
   (assoc state :done true))
