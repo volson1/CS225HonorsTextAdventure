@@ -117,15 +117,24 @@
   {:charybdis {:desc "You get a glimpse of the source of the whirlpool and only become more horrified. There is a giant mouth sucking in
                       tons of ocean water. The gapping hole into the throat is surrounded on all sides by vicious, seaweed covered teeth,
                       bigger than your entire body. Your ship is getting pulled with the massive tides towards the monster's mouth."
-               :name "charybdis"}
+               :name "charybdis"
+               :riddle "I sail an ocean you'll never swim, and I voyage seas with white-cotton ease yet my hold is filled with water.
+                        What am I?"
+               :answer "cloud"}
    :giant_owl {:desc "You suddenly feel a faint breeze and look up. To your shock, a giant owl is flying straight towards you, lightning 
                       fast yet barely making a whisper of sound. Its large, sienna-brown wings span more than your height and its round 
                       face is dominated by wide, yellow eyes. The owl's beak is narrow and razor sharp and its talons glint like knives."
-               :name "giant owl"}
+               :name "giant owl"
+               :riddle "High born, my touch is gentle, purest white is my lace. Silent is my kingdom, green is the color of my death.
+                        What am I?"
+               :answer "snow"}
    :griffin {:desc "The creature flaps its wings with mighty thumps. You see the sharpness of its eagles beak and talons. As it gets
                     closer and closer you see it's not just a massive eagle. The back half of the creature is a lion, with powerful hind legs.
                     It swoops down to approach you."
-             :name "griffin"}
+             :name "griffin"
+             :riddle "A thousand colored folds stretch toward the sky, atop a tender strand, rising from the land, 'til killed by
+                      a maiden's hand. What am I?"
+             :answer "flower"}
    :chimera {:desc "A clack of sharp nails echoes through the barren mountain and you see a massive beast prowling towards you.
                     As it comes fully out from behind a stone ledge, you notice it has a lion-like body, yellow and furred,
                     with large paws tipped with the piercing claws you heard earlier. Towards the head, the fur gradually fades
@@ -133,9 +142,14 @@
                     and eerie yellow eyes with horizontal pupils. Large horns curve out from its skull ending in razor-sharp tips. The
                     beast swishes its scaly and green tail and you see the diamond-shaped head of a snake at the end. The serpent has
                     narrow, vertical pupils and you glimpse long, pointed fangs as it flicks its forked tongue."
-             :name "chimera"}
+             :name "chimera"
+             :riddle "I touch your face, I'm in your words. I'm lack of space and beloved of birds. What am I?"
+             :answer "air"}
    :dark_sorcerer {:desc ""
-                   :name "dark_sorcerer"}})
+                   :name "dark_sorcerer"
+                   :riddle "My life can be measured in hours. I serve by being devoured. Thin, I am quick. Fat, I am slow. Wind is my foe.
+                            What am I?"
+                   :answer "candle"}})
 
 (def init-adventurer
   {:location :starting
