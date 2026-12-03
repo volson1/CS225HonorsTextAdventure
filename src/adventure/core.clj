@@ -253,7 +253,8 @@
 
 (defn inventory [state]
   (doseq [item (-> state :adventurer :inventory)]
-    (println (-> item :name) " " (-> item :desc))))
+    (println (-> item :name) " " (-> item :desc)))
+  state)
 
 (defn next_state [state] 
   (assoc-in state [:adventurer :location] (get-in state [:rooms (-> state :adventurer :location) :next])))
