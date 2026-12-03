@@ -20,7 +20,7 @@
                      'A dark sorcerer has cursed this land and you will need to brew a potion to break this spell and forge a weapon to 
                      kill the sorcerer so he never harms us again.' The mouth of old man, was then covered in stone. He gives you one 
                      last look before closing his eyes. The stone slowly covers him completely. You look down at the objects in
-                     your hand. You suppose you are now on a quest. You see the first location on the map is an ocean. Type next to continue
+                     your hand. You suppose you are now on a quest. You see the first location on the map is an ocean. Type 'next' to continue
                      to the ocean."
               :title "in a busy market"
               :contents #{}
@@ -34,7 +34,7 @@
                   louder and louder."
             
            :title "on the shore of an ocean"
-           :contents #{:shard1 :potion1}
+           :contents #{:hilt :algae}
            :monster :charybdis
            :next :forest}
    :forest {:desc "You enter a large forest. The trees tower over you and the dark green leaves form a shadowy canopy above you. As you walk
@@ -43,7 +43,7 @@
                    look down you see that you are now ankle deep in dirt that suddenly seems thick and muddy. You try to keep going
                    but after a short while, you can't move any farther. You feel yourself slowly sinking down, down, down..."
             :title "in the forest"
-            :contents #{:giant_owl :shard2 :potion2}
+            :contents #{:giant_owl :crossguard :mushroom}
             :monster :giant_owl
             :next :field}
    :field {:desc "You make your way into a giant plain, grass and wildflowers growing past your knees and stretching as far as the eye
@@ -52,7 +52,7 @@
                   endless prairie. When you notice something above grass height up ahead there is a rush of exciment, finally! Something different!
                   But then you notice it's moving towards you..."
            :title "in the field"
-           :contents #{:shard3 :potion3}
+           :contents #{:middle :flower}
            :monster :griffin
            :next :mountain}
   :mountain {:desc "You reach the base of a snow-topped mountain, with little wildlife and light gray stone. You look up at the 
@@ -61,7 +61,7 @@
                     mountain from the other. Connecting the two slabs of rock is a long, narrow bridge. It sways slowly with the wind,
                     creaking eerily. Do you want to cross the bridge?"
              :title "in the mountain"
-             :contents #{:shard4 :potion4}
+             :contents #{:point :berries}
              :monster :chimera
              :next :castle1}
   :castle1 {:desc "You walk through the door of the castle and enter a large, elaborate foyer. Crystal chandeliers fill the ceiling
@@ -83,26 +83,26 @@
              :next nil}})
 
 (def init-items
-  {:shard1 {:desc "An intricately designed hilt, with loops of metal that is suprisingly comfortable to hold."
+  {:hilt {:desc "An intricately designed hilt, with loops of metal that is suprisingly comfortable to hold."
              :name "hilt of sword"}
-   :shard2 {:desc "An iron crossguard in the shape of raven's wings."
+   :crossguard {:desc "An iron crossguard in the shape of raven's wings."
             :name "crossguard of sword"}
-   :shard3 {:desc "A long shard of metal with a double edge. Abruptly cut off, with no point. On the blade you can read
+   :middle {:desc "A long shard of metal with a double edge. Abruptly cut off, with no point. On the blade you can read
                    'With this sword'"
             :name "middle of the blade"}
-   :shard4 {:desc "The second half of the blade tipped with a wickedly sharp point. You can now read the full inscription 
+   :point {:desc "The second half of the blade tipped with a wickedly sharp point. You can now read the full inscription 
                    'With this sword victory is imminent'."
             :name "final piece of blade"}
    
-   :potion1 {:desc "A light green algae with a long thin, stem and leaves that grow outwards in a pinwheel fashion. 
+   :algae {:desc "A light green algae with a long thin, stem and leaves that grow outwards in a pinwheel fashion. 
                     They are angled to form a wineglass shape."
             :name "mermaid's wine glass"}
-   :potion2 {:desc "A mushroom with a white stem and a long, brown cap that looks honeycombed."
+   :mushroom {:desc "A mushroom with a white stem and a long, brown cap that looks honeycombed."
              :name "morels mushroom"}
-   :potion3 {:desc "A deep purple, orchid like flower. It's petals are arranged such that it looks like a bat and it has thin strands growing 
+   :flower {:desc "A deep purple, orchid like flower. It's petals are arranged such that it looks like a bat and it has thin strands growing 
                     from its center that look like whiskers."
              :name "black bat flower"}
-   :potion4 {:desc "Gem like berries in various shades of blue and purple. Just looking at them is mesmerizing."
+   :berries {:desc "Gem like berries in various shades of blue and purple. Just looking at them is mesmerizing."
              :name "porcelin berries"}
    
    :boobytrap1 {:desc "You notice a pattern on the stones in front of you. Do you want to keep moving forward or throw a nearby stone?"
@@ -121,7 +121,11 @@
                :riddle "I sail an ocean you'll never swim, and I voyage seas with white-cotton ease yet my hold is filled with water.
                         What am I?"
                :answer "cloud"
-               :defeat ""}
+               :defeat "The bow in your hands starts to glow. Suddenly an arrow from your quiver shoots out into the now floating bow. The drawstring pulls back and 
+                        the arrow flies into the center of the mouth of the beast. It makes a deafening howl before slowly sinking into the depths. The ocean slowly 
+                        calms. You see a metal object resembling the hilt of a sword and a piece of algae slowly emerge from the water and glide towards you. (Type 
+                        'examine hilt' to see the first item and 'examine algae' to see the second item; when done, type 'next' to go to the next location of your
+                       quest) "}
    :giant_owl {:desc "You suddenly feel a faint breeze and look up. To your shock, a giant owl is flying straight towards you, lightning 
                       fast yet barely making a whisper of sound. Its large, sienna-brown wings span more than your height and its round 
                       face is dominated by wide, yellow eyes. The owl's beak is narrow and razor sharp and its talons glint like knives."
@@ -183,6 +187,20 @@
 ;; Unlike the interaction MP, these actions print their output directly and
 ;; return only the new state.
 
+(defn riddler
+  [monster]
+  (loop [run false]
+    (println (str " " (get-in monster [:riddle])))
+    (let [line (canonicalize (read-line))] 
+      (if (= line (mapv keyword [(get-in monster [:answer])]))
+        (do
+          (println "Correct!")
+          (println (str " " (get-in monster [:defeat]))))
+
+        (do
+          (println "Incorrect. Try again.")
+          (recur false))))))
+
 (defn status
   "Say where the adventurer is.  Give the long description on the first visit."
   [state]
@@ -192,23 +210,13 @@
     (when-not (contains? (get-in state [:adventurer :seen]) location)
       (println (str " " (:desc room))) 
       (when-not (nil? (:monster room)) 
-        (print (str " " (get-in state [:monsters (:monster room) :desc]))))
+        (println)
+        (print (str " " (get-in state [:monsters (:monster room) :desc])))
+        (println)
+       (println) 
+        (riddler (get-in state [:monsters (:monster room)])))
     (println)
     (update-in state [:adventurer :seen] conj location))))
-
-(defn riddler
-  [monster] 
-  (loop [run false]
-    (println (str " " (get-in monster [:riddle]))) 
-    (let [line (canonicalize (read-line))] 
-      (if (= line (get-in monster [:answer]))  
-        (do
-          (println "Correct!") 
-         (println (str " " (get-in monster [:defeat])))) 
-        
-        (do 
-          (println "Incorrect. Try again.")
-         (recur false))))))
 
 (defn quit [state]
   (println "Goodbye!")
@@ -217,7 +225,8 @@
 (defn examine [object]
   (print (-> object :name))
   (print " ")
-  (println (-> object :desc)))
+  (println (-> object :desc))
+  (println (str "Type 'take " (name object) "' to pick up the " (-> object :name))))
 
 (defn drop [state object]
   (print (-> object :name))
@@ -269,5 +278,4 @@
           
           (when-not (:done new-state)
             (recur (update-in new-state [:adventurer :tick] inc))))))))
-
 (-main)
