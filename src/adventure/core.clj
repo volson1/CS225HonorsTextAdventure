@@ -84,26 +84,34 @@
 
 (def init-items
   {:hilt {:desc "An intricately designed hilt, with loops of metal that is suprisingly comfortable to hold."
-             :name "hilt of sword"}
+             :name "hilt of sword"
+          :type_name "hilt"}
    :crossguard {:desc "An iron crossguard in the shape of raven's wings."
-            :name "crossguard of sword"}
+            :name "crossguard of sword"
+                :type_name "crossguard"}
    :middle {:desc "A long shard of metal with a double edge. Abruptly cut off, with no point. On the blade you can read
                    'With this sword'"
-            :name "middle of the blade"}
+            :name "middle of the blade"
+            :type_name "middle"}
    :point {:desc "The second half of the blade tipped with a wickedly sharp point. You can now read the full inscription 
                    'With this sword victory is imminent'."
-            :name "final piece of blade"}
+            :name "final piece of blade"
+           :type_name "point"}
    
    :algae {:desc "A light green algae with a long thin, stem and leaves that grow outwards in a pinwheel fashion. 
                     They are angled to form a wineglass shape."
-            :name "mermaid's wine glass"}
+            :name "mermaid's wine glass"
+           :type_name "algae"}
    :mushroom {:desc "A mushroom with a white stem and a long, brown cap that looks honeycombed."
-             :name "morels mushroom"}
+             :name "morels mushroom"
+              :type_name "mushroom"}
    :flower {:desc "A deep purple, orchid like flower. It's petals are arranged such that it looks like a bat and it has thin strands growing 
                     from its center that look like whiskers."
-             :name "black bat flower"}
+             :name "black bat flower"
+            :type_name "flower"}
    :berries {:desc "Gem like berries in various shades of blue and purple. Just looking at them is mesmerizing."
-             :name "porcelin berries"}
+             :name "porcelin berries"
+             :type_name "berries"}
    
    :boobytrap1 {:desc "You notice a pattern on the stones in front of you. Do you want to keep moving forward or throw a nearby stone?"
                 :name "poison gas"}
@@ -206,9 +214,8 @@
   [state]
   (let [location (get-in state [:adventurer :location])
         room (get-in state [:rooms location])]
-    (print (str "You are " (:title room) "."))
-    (when-not (contains? (get-in state [:adventurer :seen]) location)
-      (println (str " " (:desc room))) 
+    (if (contains? (get-in state [:adventurer :seen]) location) state
+      (do (println (str " " (:desc room))) 
       (when-not (nil? (:monster room)) 
         (println)
         (print (str " " (get-in state [:monsters (:monster room) :desc])))
@@ -216,25 +223,33 @@
        (println) 
         (riddler (get-in state [:monsters (:monster room)])))
     (println)
-    (update-in state [:adventurer :seen] conj location))))
+    (update-in state [:adventurer :seen] conj location)))))
 
 (defn quit [state]
   (println "Goodbye!")
   (assoc state :done true))
 
-(defn examine [object]
-  (print (-> object :name))
-  (print " ")
-  (println (-> object :desc))
-  (println (str "Type 'take " (name object) "' to pick up the " (-> object :name))))
+(defn examine [state object]
+  (let [obj (get-in state [:items (first object)])]
+    (print (get-in obj [:name]))
+    (println)
+    (println (get-in obj [:desc]))
+    (println (str "Type 'take " (get-in obj [:type_name]) "' to pick up the " (get-in obj [:name]))))
+  state
+  )
 
-(defn drop [state object]
-  (print (-> object :name))
-  (print " dropped")
-  (disj (-> state :adventurer :inventory) object))
+(defn drop [state object] 
+  (let [obj (get-in state [:items (first object)])]
+    (print (get-in obj [:name]))
+    (println " dropped")) 
+  (assoc-in state [:adventurer :inventory] (disj (-> state :adventurer :inventory) object)))
 
-(defn game_take [state obj]
-  (conj (-> state :adventurer :inventory) obj))
+(defn game_take [state object]
+  (let [obj (get-in state [:items (first object)])]
+    (print (get-in obj [:name]))
+    (println " taken")) 
+  (assoc-in state [:adventurer :inventory] (conj (-> state :adventurer :inventory) object))
+  )
 
 (defn inventory [state]
   (doseq [item (-> state :adventurer :inventory)]
@@ -250,7 +265,7 @@
   [state command]
   
   (match command
-    [:examine & args] (examine args)
+    [:examine & args] (examine state args)
     [:take & args] (game_take state args)
     [:drop & args] (drop state args)
     [:inventory] (inventory state)
@@ -278,4 +293,5 @@
           
           (when-not (:done new-state)
             (recur (update-in new-state [:adventurer :tick] inc))))))))
+
 (-main)
