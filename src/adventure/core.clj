@@ -91,11 +91,11 @@
             :name "crossguard of sword"
                 :type_name "crossguard"}
    :middle {:desc "A long shard of metal with a double edge. Abruptly cut off, with no point. On the blade you can read
-                   'With this sword'"
+                   'With this sword,'"
             :name "middle of the blade"
             :type_name "middle"}
-   :point {:desc "The second half of the blade tipped with a wickedly sharp point. You can now read the full inscription 
-                   'With this sword victory is imminent'."
+   :point {:desc "The second half of the blade tipped with a wickedly sharp point. You see the words, 'victory is imminent' inscribed
+                  into the metal."
             :name "final piece of blade"
            :type_name "point"}
    
@@ -112,7 +112,7 @@
             :type_name "flower"}
    :berries {:desc "Gem like berries in various shades of blue and purple. Just looking at them is mesmerizing."
              :name "porcelin berries"
-             :type_name "berries"}
+             :type_name "berries"} 
    
    :boobytrap1 {:desc "You notice a pattern on the stones in front of you. Do you want to keep moving forward or throw a nearby stone?"
                 :name "poison gas"}
