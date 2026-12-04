@@ -113,7 +113,9 @@
    :berries {:desc "Gem like berries in various shades of blue and purple. Just looking at them is mesmerizing."
              :name "porcelin berries"
              :type_name "berries"}
-   
+   :sword {:desc "A 3 foot blade with an intricate hilt, inscribed with the phrase 'with this sword victory is imminent'."
+           :name "sword"
+           :type_name "sword"}
    :boobytrap1 {:desc "You notice a pattern on the stones in front of you. Do you want to keep moving forward or throw a nearby stone?"
                 :name "poison gas"}
    :boobytrap2 {:desc "You are at a dead end. On the wall in front of you is the inscription, 'In case you forget,
@@ -277,7 +279,7 @@
   state
   )
 
-(defn drop [state object] 
+(defn game-drop [state object] 
   (let [obj (get-in state [:items (first object)])]
     (print (get-in obj [:name]))
     (println " dropped")) 
@@ -286,7 +288,17 @@
 (defn game_take [state object]
   (let [obj (get-in state [:items (first object)])]
     (print (get-in obj [:name]))
-    (println " taken")) 
+    (println " taken")
+    (println obj)
+    (when (= (get-in state [:items :point]) obj)
+      (do (println "As you take the point of the soward you hear the clam voice of your bow 'You have found the final piece, now line them up
+                                             on the ground, hilt to point.' You do as instructed. As you place the final piece the shards start to shake. Slowly
+                                             they rise up hovering about a foot off the ground. Suddenly they shoot together and with a bang a sword appears, without even
+                                             a crack to show it had once been in pieces. To claim the sword type 'take sword'.")
+          (game-drop state (get-in state [:items :hilt]))
+          (game-drop state (get-in state [:items :crossguard]))
+          (game-drop state (get-in state [:items :middle]))))
+    )
   (assoc-in state [:adventurer :inventory] (conj (-> state :adventurer :inventory) object))
   )
 
@@ -307,7 +319,7 @@
   (match command
     [:examine & args] (examine state args)
     [:take & args] (game_take state args)
-    [:drop & args] (drop state args)
+    [:drop & args] (game-drop state args)
     [:inventory] (inventory state)
     [:quit]        (quit state)
     [:next] (next_state state)
