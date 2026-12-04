@@ -91,11 +91,11 @@
             :name "crossguard of sword"
                 :type_name "crossguard"}
    :middle {:desc "A long shard of metal with a double edge. Abruptly cut off, with no point. On the blade you can read
-                   'With this sword'"
+                   'With this sword,'"
             :name "middle of the blade"
             :type_name "middle"}
-   :point {:desc "The second half of the blade tipped with a wickedly sharp point. You can now read the full inscription 
-                   'With this sword victory is imminent'."
+   :point {:desc "The second half of the blade tipped with a wickedly sharp point. You see the words, 'victory is imminent' inscribed
+                  into the metal."
             :name "final piece of blade"
            :type_name "point"}
    
@@ -116,13 +116,13 @@
    :sword {:desc "A 3 foot blade with an intricate hilt, inscribed with the phrase 'with this sword victory is imminent'."
            :name "sword"
            :type_name "sword"}
+   
    :boobytrap1 {:desc "You notice a pattern on the stones in front of you. Do you want to keep moving forward or throw a nearby stone?"
                 :name "poison gas"}
    :boobytrap2 {:desc "You are at a dead end. On the wall in front of you is the inscription, 'In case you forget,
                        tap 3 to the top and 4 to left'. Next to the words is a grid of 20 stones with a mark in the center. What
                        stone do you want to tap (Type 2 numbers, the first being the column and the second being the row)"
-                :name "walls close in"}
-   })
+                :name "walls close in"}})
 
 (def init-monsters
   {:charybdis {:desc "You get a glimpse of the source of the whirlpool and only become more horrified. There is a giant mouth sucking in
