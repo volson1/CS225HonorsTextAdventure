@@ -77,7 +77,8 @@
              :next :castle3}
    :castle3 {:desc "The wall opens up in front of you to display a dark, misty corridor. As you walk across, you hear strange noises, pops
                     and sudden bangs. Once you reach the end, you enter a lavish room with spellbooks strewn across mahogany tables and
-                    a tall man standing in front of a roaring green-blue fire. He turns to face you and tilts his head. 'Ah, there you are.'"
+                    a tall man standing in front of a roaring green-blue fire. A large, black cauldron sits beside the fireplace. 
+                    He turns to face you and tilts his head. 'Ah, there you are.'"
              :title "in the heart of the castle"
              :monster :dark_sorcerer
              :next nil}})
@@ -126,30 +127,40 @@
                       tons of ocean water. The gapping hole into the throat is surrounded on all sides by vicious, seaweed covered teeth,
                       bigger than your entire body. Your ship is getting pulled with the massive tides towards the monster's mouth."
                :name "charybdis"
-               :riddle "I sail an ocean you'll never swim, and I voyage seas with white-cotton ease yet my hold is filled with water.
-                        What am I?"
+               :riddle "A calm voice suddenly speaks in your head. 'I sail an ocean you'll never swim, and I voyage seas with white-cotton ease yet my hold is filled with water.
+                        What am I?' You are slightly freaked out, but decide to answer anyways."
                :answer "cloud"
                :defeat "The bow in your hands starts to glow. Suddenly an arrow from your quiver shoots out into the now floating bow. The drawstring pulls back and 
                         the arrow flies into the center of the mouth of the beast. It makes a deafening howl before slowly sinking into the depths. The ocean slowly 
                         calms. You see a metal object resembling the hilt of a sword and a piece of algae slowly emerge from the water and glide towards you. (Type 
                         'examine hilt' to see the first item and 'examine algae' to see the second item; when done, type 'next' to go to the next location of your
-                       quest) "}
+                       quest)"}
    :giant_owl {:desc "You suddenly feel a faint breeze and look up. To your shock, a giant owl is flying straight towards you, lightning 
                       fast yet barely making a whisper of sound. Its large, sienna-brown wings span more than your height and its round 
                       face is dominated by wide, yellow eyes. The owl's beak is narrow and razor sharp and its talons glint like knives."
                :name "giant owl"
-               :riddle "High born, my touch is gentle, purest white is my lace. Silent is my kingdom, green is the color of my death.
-                        What am I?"
+               :riddle "The voice speaks in your head again. 'High born, my touch is gentle, purest white is my lace. Silent is my kingdom, green is the color of my death.
+                        What am I?'"
                :answer "snow"
-               :defeat ""}
+               :defeat "You duck as the owl dives towards you, its claws aimed to cut you in half. As you turn to look at the owl, the 
+                        bow in your hands glows again and autonomously shoots another of your arrows at the owl. The arrow pierces
+                        the bird's heart and it drops like a stone. You narrowly avoid the body and look up to see two more objects
+                        appear and start to float towards you. The first is another piece of metal, a horizontal bar. The second is
+                        a mushroom. (Type 'examine crossguard' to see the first item and 'examine mushroom' to see the second; when done,
+                        type 'next' to go to the next location of your quest)"}
    :griffin {:desc "The creature flaps its wings with mighty thumps. You see the sharpness of its eagles beak and talons. As it gets
                     closer and closer you see it's not just a massive eagle. The back half of the creature is a lion, with powerful hind legs.
-                    It swoops down to approach you."
+                    It swoops down to approach you. The griffin circles you like a vulture, getting closer with each rotation. Soon, it is only a hair's breadth away from
+                      you. You worriedly look down at your bow. You think it seems to be taking its time to react."
              :name "griffin"
-             :riddle "A thousand colored folds stretch toward the sky, atop a tender strand, rising from the land, 'til killed by
-                      a maiden's hand. What am I?"
+             :riddle "You are about to start running when the voice speaks again. You breathe a sigh of relief. A thousand colored folds stretch 
+                      toward the sky, atop a tender strand, rising from the land, 'til killed by a maiden's hand. What am I?"
              :answer "flower"
-             :defeat ""}
+             :defeat "As you finish speaking, you duck to avoid the creature's sharp claws. The bow in your hand lights up and
+                      shoots an arrow, striking the beast - you flinch as you hear the word 'griffin' speak in the voice that usually
+                      asks you riddles - in its wing. The griffin falls like a stone, slamming into the sharp rocks to your left.
+                      Two objects blink into existence, a shard of metal and a black flower. (Type 'examine middle' to see the first item and 
+                      'examine flower' to see the second; when done, type 'next' to go to the next location of your quest)"}
    :chimera {:desc "A clack of sharp nails echoes through the barren mountain and you see a massive beast prowling towards you.
                     As it comes fully out from behind a stone ledge, you notice it has a lion-like body, yellow and furred,
                     with large paws tipped with the piercing claws you heard earlier. Towards the head, the fur gradually fades
@@ -158,15 +169,43 @@
                     beast swishes its scaly and green tail and you see the diamond-shaped head of a snake at the end. The serpent has
                     narrow, vertical pupils and you glimpse long, pointed fangs as it flicks its forked tongue."
              :name "chimera"
-             :riddle "I touch your face, I'm in your words. I'm lack of space and beloved of birds. What am I?"
+             :riddle "Once again, you hear the voice. 'I touch your face, I'm in your words. I'm lack of space and beloved of birds. What am I?'"
              :answer "air"
-             :defeat ""}
-   :dark_sorcerer {:desc ""
+             :defeat "The snake on the beast - you hear the voice correct you with a calm 'chimera' - suddenly strikes, mouth agape.
+                      You scramble backwards, while the bow once again leaves your hand and prepares to shoot. This time, three arrows
+                      release from the bow, each one hitting one head. The chimera slowly collapses, dead. Two more items appear,
+                      drifting towards you: a clump of berries and a sharp metal point. (Type 'examine berries' to see the first item and 
+                      'examine point' to see the second; when done, type 'next' to go to the next location of your quest)"}
+   :dark_sorcerer {:desc "You take in the dark sorcerer's features. He has white-blond hair tied into a small bun. His ice-blue eyes
+                          glint coldly as he watches you. 'You knew I was coming?', you ask. 'Of course. I have been watching you
+                          for a long time,' he replies. You are taken aback. 'Why?' He just smiles. It sends a chill down your spine.
+                          'Do you really think you can defeat me?' he asks. Suddenly, he starts chanting, the words dark and ominous."
                    :name "dark_sorcerer"
-                   :riddle "My life can be measured in hours. I serve by being devoured. Thin, I am quick. Fat, I am slow. Wind is my foe.
-                            What am I?"
+                   :riddle "A deep voice startles you. 'My life can be measured in hours. I serve by being devoured. Thin, I am quick. Fat, I am slow. Wind is my foe.
+                            What am I?'"
                    :answer "candle"
-                   :defeat ""}})
+                   :defeat "You wait for something to happen. When nothing does, you start to panic. The sorcerer looks amused, his eyes mocking
+                            you. You swing the sword at the sorcerer. You feel the sword guide your hand and pierce the sorcerer in
+                            the gut. His eyes widen, shocked. He falls to the floor. You hear him whisper something and crouch
+                            down, worried he is starting another chant. Instead you hear him say, 'How does it feel to have killed your
+                            father?'. You fall backwards, speechless. The sorcerer takes one last breath, then dies. You slowly stand up.
+                            You can think about that another time. There is still work to do.
+                            
+                            You look around the study and remember the cauldron. As you walk towards it, you notice tools for brewing
+                            potions: a mortar and pestle, a large stirring spoon, and glass vials lining the nearest table. You suddenly hear
+                            the deep voice speak to you. 'Once you retreive me, I will help you brew the potion'. You realize the sword
+                            is still in the dark sorcerer's body. You pull it out. The sword begins to instruct you. 'Wet the mermaid's wine
+                            glass-'. You stare at it blankly. 'The algae,' it says. The sword continues. 'Wet the algae and put it in the
+                            cauldron...' It continues to give you instructions until the potion is complete, now bubbling and a deep purple.
+                            At the sword's direction, you pour the potion into the fire. You see a dark purple vapor drift up into the 
+                            chimney. You leave the castle and see the smoke spread and drift as far as the eye can see. You sit down
+                            on the ground, exhausted. Suddenly, a bright flash appears. The old man who started you on this
+                            quest appears, smiling. 'It's nice to be able to move again. You have saved us all. We are forever grateful.' 
+                            You talk for a few hours, then see a messenger hawk flying towards you. Inside is a missive from the
+                            royal family, thanking you for your help and granting you land and title. You start walking towards your new
+                            home, ready to get back to normal life.
+                            
+                            The end."}})
 
 (def init-adventurer
   {:location :starting
