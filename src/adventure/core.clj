@@ -279,32 +279,32 @@
   state
   )
 
-(defn game-drop [state object] 
+(defn game-drop [state object printing] 
   (let [obj (get-in state [:items (first object)])]
-    (print (get-in obj [:name]))
-    (println " dropped")) 
+    (when (true? printing)
+      (print (get-in obj [:name]))
+      (println " dropped")))
   (assoc-in state [:adventurer :inventory] (disj (-> state :adventurer :inventory) object)))
 
 (defn game_take [state object]
   (let [obj (get-in state [:items (first object)])]
     (print (get-in obj [:name]))
     (println " taken")
-    (println obj)
-    (when (= (get-in state [:items :point]) obj)
-      (do (println "As you take the point of the soward you hear the clam voice of your bow 'You have found the final piece, now line them up
-                                             on the ground, hilt to point.' You do as instructed. As you place the final piece the shards start to shake. Slowly
-                                             they rise up hovering about a foot off the ground. Suddenly they shoot together and with a bang a sword appears, without even
-                                             a crack to show it had once been in pieces. To claim the sword type 'take sword'.")
-          (game-drop state (get-in state [:items :hilt]))
-          (game-drop state (get-in state [:items :crossguard]))
-          (game-drop state (get-in state [:items :middle]))))
-    )
-  (assoc-in state [:adventurer :inventory] (conj (-> state :adventurer :inventory) object))
-  )
+    (if (= (get-in state [:items :point]) obj)
+      (do 
+        (println "As you take the point of the sword you hear the calm voice of your bow 'You have found the final piece, now line them up
+         on the ground, hilt to point.' You do as instructed. As you place the final piece the shards start to shake. Slowly
+         they rise up hovering about a foot off the ground. Suddenly they shoot together and with a bang a sword appears, without even
+         a crack to show it had once been in pieces. To claim the sword type 'take sword'.")
+          (let [state (game-drop state [:hilt] false)
+                state (game-drop state [:crossguard] false)
+                state (game-drop state [:middle] false)]
+            (game_take state [:sword])))
+      (assoc-in state [:adventurer :inventory] (conj (-> state :adventurer :inventory) object)))))
 
-(defn inventory [state]
-  (doseq [item (-> state :adventurer :inventory)]
-    (println (-> item :name) " " (-> item :desc)))
+(defn inventory [state] 
+  (doseq [item (get-in state [:adventurer :inventory])]
+    (println (get-in state [:items (first item) :name]) " " (get-in state [:items (first item) :desc])))
   state)
 
 (defn next_state [state] 
@@ -319,7 +319,7 @@
   (match command
     [:examine & args] (examine state args)
     [:take & args] (game_take state args)
-    [:drop & args] (game-drop state args)
+    [:drop & args] (game-drop state args true)
     [:inventory] (inventory state)
     [:quit]        (quit state)
     [:next] (next_state state)
