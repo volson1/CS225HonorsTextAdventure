@@ -348,7 +348,7 @@
         (println "As you take the point of the sword you hear the calm voice of your bow 'You have found the final piece, now line them up
          on the ground, hilt to point.' You do as instructed. As you place the final piece the shards start to shake. Slowly
          they rise up hovering about a foot off the ground. Suddenly they shoot together and with a bang a sword appears, without even
-         a crack to show it had once been in pieces. To claim the sword type 'take sword'.")
+         a crack to show it had once been in pieces.")
         (let [state (game-drop state [:hilt] false)
               state (game-drop state [:crossguard] false)
               state (game-drop state [:middle] false)]
