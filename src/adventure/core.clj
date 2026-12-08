@@ -25,14 +25,14 @@
               :title "in a busy market"
               :contents #{}
               :next :ocean}
-   
+
    :ocean {:desc "As you come over a hill you finally see the shimmering ocean expanding before you. The days of travel have finally paid
                   off as your boat comes into view. You ready the ship lower the sails and start on your way, heading for the island marked on the map.
                   The sun shines warmly and you tip your head up into it and smell the salty air as you begin to pick up speed. Eventually you approach the 
                   island, and see that there is only one way to shore, you have to sail through a narrow passage between two cliffs. You orient 
                   the ship in the right direction when suddenly a whirlpool begins to form in front of you, growing rapidly. You hear water rushing
                   louder and louder."
-            
+
            :title "on the shore of an ocean"
            :contents #{:hilt :algae}
            :monster :charybdis
@@ -55,21 +55,21 @@
            :contents #{:middle :flower}
            :monster :griffin
            :next :mountain}
-  :mountain {:desc "You reach the base of a snow-topped mountain, with little wildlife and light gray stone. You look up at the 
+   :mountain {:desc "You reach the base of a snow-topped mountain, with little wildlife and light gray stone. You look up at the 
                     sky-scraping peak and begin to hike upwards. As you walk, the terrain becomes tougher, causing you to
                     have to climb in some places, walk more carefully in others. You then reach a chasm that splits one part of the 
                     mountain from the other. Connecting the two slabs of rock is a long, narrow bridge. It sways slowly with the wind,
                     creaking eerily. Do you want to cross the bridge?"
-             :title "in the mountain"
-             :contents #{:point :berries}
-             :monster :chimera
-             :next :castle1}
-  :castle1 {:desc "You walk through the door of the castle and enter a large, elaborate foyer. Crystal chandeliers fill the ceiling
+              :title "in the mountain"
+              :contents #{:point :berries}
+              :monster :chimera
+              :next :castle1}
+   :castle1 {:desc "You walk through the door of the castle and enter a large, elaborate foyer. Crystal chandeliers fill the ceiling
                    and the black wallpaper is accented with gold and jewels. The marble floor beneath you echoes with your
                    footsteps. You walk up the spiraling staircase in the center of the room."
-           :title "in the entrance of the castle"
-           :trap #{:boobytrap1} 
-            :next :castle2}
+             :title "in the entrance of the castle"
+             :trap #{:boobytrap1}
+             :next :castle2}
    :castle2 {:desc "You ascend step after step, the staircase slowly narrowing until you can barely make your way up. Finally 
                     you reach a landing."
              :title "in the middle of the castle"
@@ -85,10 +85,10 @@
 
 (def init-items
   {:hilt {:desc "An intricately designed hilt, with loops of metal that is suprisingly comfortable to hold."
-             :name "hilt of sword"
+          :name "hilt of sword"
           :type_name "hilt"}
    :crossguard {:desc "An iron crossguard in the shape of raven's wings."
-            :name "crossguard of sword"
+                :name "crossguard of sword"
                 :type_name "crossguard"}
    :middle {:desc "A long shard of metal with a double edge. Abruptly cut off, with no point. On the blade you can read
                    'With this sword,'"
@@ -96,19 +96,19 @@
             :type_name "middle"}
    :point {:desc "The second half of the blade tipped with a wickedly sharp point. You see the words, 'victory is imminent' inscribed
                   into the metal."
-            :name "final piece of blade"
+           :name "final piece of blade"
            :type_name "point"}
-   
+
    :algae {:desc "A light green algae with a long thin, stem and leaves that grow outwards in a pinwheel fashion. 
                     They are angled to form a wineglass shape."
-            :name "mermaid's wine glass"
+           :name "mermaid's wine glass"
            :type_name "algae"}
    :mushroom {:desc "A mushroom with a white stem and a long, brown cap that looks honeycombed."
-             :name "morels mushroom"
+              :name "morels mushroom"
               :type_name "mushroom"}
    :flower {:desc "A deep purple, orchid like flower. It's petals are arranged such that it looks like a bat and it has thin strands growing 
                     from its center that look like whiskers."
-             :name "black bat flower"
+            :name "black bat flower"
             :type_name "flower"}
    :berries {:desc "Gem like berries in various shades of blue and purple. Just looking at them is mesmerizing."
              :name "porcelin berries"
@@ -116,8 +116,9 @@
    :sword {:desc "A 3 foot blade with an intricate hilt, inscribed with the phrase 'with this sword victory is imminent'."
            :name "sword"
            :type_name "sword"}
-   
-   :boobytrap1 {:desc "You notice a pattern on the stones in front of you. Do you want to keep moving forward or throw a nearby stone?"
+
+   :boobytrap1 {:desc "You notice a vine-like pattern on the stones in front of you. Do you want to keep moving forward or throw a nearby stone? 
+                       (Type 'move' to keep moving forward and 'throw' to throw the stone)"
                 :name "poison gas"}
    :boobytrap2 {:desc "You are at a dead end. On the wall in front of you is the inscription, 'In case you forget,
                        tap 3 to the top and 4 to left'. Next to the words is a grid of 20 stones with a mark in the center. What
@@ -236,11 +237,18 @@
 ;; Unlike the interaction MP, these actions print their output directly and
 ;; return only the new state.
 
+(defn quit [state]
+  (println "Goodbye!")
+  (assoc state :done true))
+
+(defn next_state [state]
+  (assoc-in state [:adventurer :location] (get-in state [:rooms (-> state :adventurer :location) :next])))
+
 (defn riddler
   [monster]
   (loop [run false]
     (println (str " " (get-in monster [:riddle])))
-    (let [line (canonicalize (read-line))] 
+    (let [line (canonicalize (read-line))]
       (if (= line (mapv keyword [(get-in monster [:answer])]))
         (do
           (println "Correct!")
@@ -250,25 +258,46 @@
           (println "Incorrect. Try again.")
           (recur false))))))
 
+(defn booby_trap_1 [state]
+  (println (str " " (get-in state [:items :boobytrap1 :desc])))
+  (let [line (canonicalize (read-line))]
+    (cond
+      (= line :throw) (do 
+                        (println "The bow's voice speaks again. 'Throw the stone at the block with the calla lily.' When you 
+                                  hesitate, not knowing what a calla lily looks like, an image appears in your head. You
+                                  jump, not liking how much access this bow has to your mind. A white, goblet-like flower
+                                  appears, with flared, asymmetrical edges. You throw the stone at the matching stone.
+                                  'Now you may move freely,' the bow says. You move deeper into the castle.")
+                        (next_state state))
+      (= line :move) (do 
+                       (println "You start walking forward. Immediately a thick gas envelops you. You start to choke. Your eyes water
+                          and you feel black creeping into the edges of your vision. Your throat burns as you cough
+                          uncontrollably. You feel the ground tilt underneath you. You hit a hard surface. Vaguely, you
+                          realize you have fallen. You drift off. Your heart beats one last time.")
+                       (quit state)))))
+
+
+(defn booby_trap_2 [state])
+
 (defn status
   "Say where the adventurer is.  Give the long description on the first visit."
   [state]
   (let [location (get-in state [:adventurer :location])
         room (get-in state [:rooms location])]
-    (if (contains? (get-in state [:adventurer :seen]) location) state
-      (do (println (str " " (:desc room))) 
-      (when-not (nil? (:monster room)) 
-        (println)
-        (print (str " " (get-in state [:monsters (:monster room) :desc])))
-        (println)
-       (println) 
-        (riddler (get-in state [:monsters (:monster room)])))
-    (println)
-    (update-in state [:adventurer :seen] conj location)))))
-
-(defn quit [state]
-  (println "Goodbye!")
-  (assoc state :done true))
+    (cond
+      (contains? (get-in state [:adventurer :seen]) location) state
+      (not (contains? (get-in state [:adventurer :seen]) location))
+      (do (println (str " " (:desc room)))
+          (when-not (nil? (:monster room))
+            (println)
+            (print (str " " (get-in state [:monsters (:monster room) :desc])))
+            (println)
+            (println)
+            (riddler (get-in state [:monsters (:monster room)])))
+          (println)
+          (update-in state [:adventurer :seen] conj location))
+      (= location :castle1) (booby_trap_1 state)
+      (= location :castle2) (booby_trap_2 state))))
 
 (defn examine [state object]
   (let [obj (get-in state [:items (first object)])]
@@ -276,10 +305,9 @@
     (println)
     (println (get-in obj [:desc]))
     (println (str "Type 'take " (get-in obj [:type_name]) "' to pick up the " (get-in obj [:name]))))
-  state
-  )
+  state)
 
-(defn game-drop [state object printing] 
+(defn game-drop [state object printing]
   (let [obj (get-in state [:items (first object)])]
     (when (true? printing)
       (print (get-in obj [:name]))
@@ -291,31 +319,28 @@
     (print (get-in obj [:name]))
     (println " taken")
     (if (= (get-in state [:items :point]) obj)
-      (do 
+      (do
         (println "As you take the point of the sword you hear the calm voice of your bow 'You have found the final piece, now line them up
          on the ground, hilt to point.' You do as instructed. As you place the final piece the shards start to shake. Slowly
          they rise up hovering about a foot off the ground. Suddenly they shoot together and with a bang a sword appears, without even
          a crack to show it had once been in pieces. To claim the sword type 'take sword'.")
-          (let [state (game-drop state [:hilt] false)
-                state (game-drop state [:crossguard] false)
-                state (game-drop state [:middle] false)]
-            (game_take state [:sword])))
+        (let [state (game-drop state [:hilt] false)
+              state (game-drop state [:crossguard] false)
+              state (game-drop state [:middle] false)]
+          (game_take state [:sword])))
       (assoc-in state [:adventurer :inventory] (conj (-> state :adventurer :inventory) object)))))
 
-(defn inventory [state] 
+(defn inventory [state]
   (doseq [item (get-in state [:adventurer :inventory])]
     (println (get-in state [:items (first item) :name]) " " (get-in state [:items (first item) :desc])))
   state)
-
-(defn next_state [state] 
-  (assoc-in state [:adventurer :location] (get-in state [:rooms (-> state :adventurer :location) :next])))
 
 ;; # Dispatch
 
 (defn respond
   "Given a state and a canonicalized command, carry it out and return the new state."
   [state command]
-  
+
   (match command
     [:examine & args] (examine state args)
     [:take & args] (game_take state args)
@@ -339,10 +364,10 @@
           line (read-line)]
       (if (nil? line)                   ; end of input (Ctrl+D)
         (quit state)
-        
-        
+
+
         (let [new-state (respond state (canonicalize line))]
-          
+
           (when-not (:done new-state)
             (recur (update-in new-state [:adventurer :tick] inc))))))))
 
