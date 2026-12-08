@@ -75,10 +75,9 @@
              :title "in the middle of the castle"
              :trap #{:boobytrap2}
              :next :castle3}
-   :castle3 {:desc "The wall opens up in front of you to display a dark, misty corridor. As you walk across, you hear strange noises, pops
-                    and sudden bangs. Once you reach the end, you enter a lavish room with spellbooks strewn across mahogany tables and
-                    a tall man standing in front of a roaring green-blue fire. A large, black cauldron sits beside the fireplace. 
-                    He turns to face you and tilts his head. 'Ah, there you are.'"
+   :castle3 {:desc "As you walk across the corridor, you hear strange noises, pops and sudden bangs. When you reach the end, you enter a lavish room with 
+                    spellbooks strewn across mahogany tables and a tall man standing in front of a roaring green-blue fire. A large, black cauldron sits beside 
+                    the fireplace. He turns to face you and tilts his head. 'Ah, there you are.'"
              :title "in the heart of the castle"
              :monster :dark_sorcerer
              :next nil}})
@@ -121,8 +120,9 @@
                        (Type 'move' to keep moving forward and 'throw' to throw the stone)"
                 :name "poison gas"}
    :boobytrap2 {:desc "You are at a dead end. On the wall in front of you is the inscription, 'In case you forget,
-                       tap 3 to the top and 4 to left'. Next to the words is a grid of 20 stones with a mark in the center. What
-                       stone do you want to tap (Type 2 numbers, the first being the column and the second being the row)"
+                       tap 3 up and 4 to left'. Next to the words is a 9x9 grid of stones with a mark in the center. What
+                       stone do you want to tap (Type 2 numbers no spaces in between, the first being the column and the second being the row.
+                       Example, 11 would be the top left stone.)"
                 :name "walls close in"}})
 
 (def init-monsters
@@ -278,22 +278,41 @@
                        (quit state)))))
 
 
-(defn booby_trap_2 [state])
+(defn booby_trap_2 [state]
+  (println (str " " (get-in state [:items :boobytrap2 :desc])))
+  (let [line (canonicalize (read-line))] 
+    (cond
+      (= line (mapv keyword [:12])) (do
+                                        (println "As soon as you touch the stone, the blocks start to quiver. They to shift folding into each other,
+                                                  until a large doorway appears in front of you revealing a dark, misty corridor beyond. You take a cautious step forward,
+                                                  nothing happens. Type 'next' to keep moving forward.")
+                                        state)
+      :else (do
+                (println "Immediatly after you press the stone, you hear a loud grinding noise. You look around and notice the walls slowly moving in
+                          towards you. There is a loud thud behind you. You spin around, and see a massive stone wall has desended, blocking the hallway
+                          you entered through. You search desperatly for another way out, and find none. The walls come closer and closer, speeding up as
+                          they approach you. Soon they are touching you. You feel pressure start to build and brusies start to form. You feel sharp pain
+                          from all around you. Everything starts to go dark, and you slowly lose conciousness drawing your last breath.")
+                (quit state)))))
 
 (defn status
   "Say where the adventurer is.  Give the long description on the first visit."
   [state]
   (let [location (get-in state [:adventurer :location])
         room (get-in state [:rooms location])]
-    
-    (println location)
     (cond
       (contains? (get-in state [:adventurer :seen]) location) state
-      (= location :castle1) (do (println (str " " (:desc room))) 
+      (= location :castle1) (do (println (str " " (:desc room)))
                                 (booby_trap_1 state))
       (= location :castle2) (do (println (str " " (:desc room)))
                                 (booby_trap_2 state))
-
+      (= location :castle3) (do (println (str " " (:desc room))) 
+                                (println)
+                                (print (str " " (get-in state [:monsters (:monster room) :desc])))
+                                (println)
+                                (println)
+                                (riddler (get-in state [:monsters (:monster room)]))
+                                (quit state))
       :else
       (do (println (str " " (:desc room)))
           (when-not (nil? (:monster room))
@@ -303,8 +322,7 @@
             (println)
             (riddler (get-in state [:monsters (:monster room)])))
           (println)
-          (update-in state [:adventurer :seen] conj location)) 
-      )))
+          (update-in state [:adventurer :seen] conj location)))))
 
 (defn examine [state object]
   (let [obj (get-in state [:items (first object)])]
@@ -378,20 +396,5 @@
 
           (when-not (:done new-state)
             (recur (update-in new-state [:adventurer :tick] inc))))))))))
-  [& args]
-  (loop [state init-state] 
-    (let [state (status state)
-            _ (println "What do you want to do?")
-            _ (print "> ")
-            _ (flush)
-            line (read-line)]
-        (if (nil? line)                   ; end of input (Ctrl+D)
-          (quit state)
-    
-    
-          (let [new-state (respond state (canonicalize line))]
-    
-            (when-not (:done new-state)
-              (recur (update-in new-state [:adventurer :tick] inc))))))))
 
 (-main)
