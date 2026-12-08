@@ -182,7 +182,8 @@
    :dark_sorcerer {:desc "You take in the dark sorcerer's features. He has white-blond hair tied into a small bun. His ice-blue eyes
                           glint coldly as he watches you. 'You knew I was coming?', you ask. 'Of course. I have been watching you
                           for a long time,' he replies. You are taken aback. 'Why?' He just smiles. It sends a chill down your spine.
-                          'Do you really think you can defeat me?' he asks. Suddenly, he starts chanting, the words dark and ominous."
+                          'Do you really think you can defeat me?' he asks. Suddenly, he starts chanting, the words dark and ominous. A black
+                          fog forms around him and starts creeping towards you."
                    :name "dark_sorcerer"
                    :riddle "A deep voice startles you. 'My life can be measured in hours. I serve by being devoured. Thin, I am quick. Fat, I am slow. Wind is my foe.
                             What am I?'"
