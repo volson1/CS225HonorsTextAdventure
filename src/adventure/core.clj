@@ -355,13 +355,14 @@
 
 (defn -main
   "Initialize the adventure.  Run with `clojure -M:run`."
-  [& args]
-  (loop [state init-state]
-    (let [state (status state)
-          _ (println "What do you want to do?")
-          _ (print "> ")
-          _ (flush)
-          line (read-line)]
+  [& args] 
+  (loop [state init-state] 
+    (let [state (status state)]
+      (when-not (:done state)
+      (let [_ (println "What do you want to do?")
+             _ (print "> ")
+             _ (flush)
+             line (read-line)]
       (if (nil? line)                   ; end of input (Ctrl+D)
         (quit state)
 
@@ -369,6 +370,6 @@
         (let [new-state (respond state (canonicalize line))]
 
           (when-not (:done new-state)
-            (recur (update-in new-state [:adventurer :tick] inc))))))))
+            (recur (update-in new-state [:adventurer :tick] inc))))))))))
 
 (-main)
