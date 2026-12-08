@@ -23,6 +23,7 @@
                      your hand. You suppose you are now on a quest. You see the first location on the map is an ocean. Type 'next' to continue
                      to the ocean."
               :title "in a busy market"
+              :expected_inventory #{}
               :contents #{}
               :next :ocean}
 
@@ -35,6 +36,7 @@
 
            :title "on the shore of an ocean"
            :contents #{:hilt :algae}
+           :expected_inventory #{[:hilt] [:algae]}
            :monster :charybdis
            :next :forest}
    :forest {:desc "You enter a large forest. The trees tower over you and the dark green leaves form a shadowy canopy above you. As you walk
@@ -44,6 +46,7 @@
                    but after a short while, you can't move any farther. You feel yourself slowly sinking down, down, down..."
             :title "in the forest"
             :contents #{:giant_owl :crossguard :mushroom}
+            :expected_inventory #{[:hilt] [:algae] [:crossguard] [:mushroom]}
             :monster :giant_owl
             :next :field}
    :field {:desc "You make your way into a giant plain, grass and wildflowers growing past your knees and stretching as far as the eye
@@ -53,6 +56,7 @@
                   But then you notice it's moving towards you..."
            :title "in the field"
            :contents #{:middle :flower}
+           :expected_inventory #{[:hilt] [:algae] [:crossguard] [:mushroom] [:middle] [:flower]}
            :monster :griffin
            :next :mountain}
    :mountain {:desc "You reach the base of a snow-topped mountain, with little wildlife and light gray stone. You look up at the 
@@ -62,6 +66,7 @@
                     creaking eerily. Do you want to cross the bridge?"
               :title "in the mountain"
               :contents #{:point :berries}
+              :expected_inventory #{[:sword] [:algae] [:mushroom] [:flower] [:berries]}
               :monster :chimera
               :next :castle1}
    :castle1 {:desc "You walk through the door of the castle and enter a large, elaborate foyer. Crystal chandeliers fill the ceiling
@@ -69,10 +74,12 @@
                    footsteps. You walk up the spiraling staircase in the center of the room. You ascend step after step, the staircase slowly narrowing until you can barely make your way up. Finally 
                     you reach a landing."
              :title "in the entrance of the castle"
+             :expected_inventory #{[:sword] [:algae] [:mushroom] [:flower] [:berries]}
              :trap #{:boobytrap1}
              :next :castle2}
    :castle2 {:desc "The walls around you are lavish, decorated with paintings, sculptures, and jeweled, polished artifacts."
              :title "in the middle of the castle"
+             :expected_inventory #{[:sword] [:algae] [:mushroom] [:flower] [:berries]}
              :trap #{:boobytrap2}
              :next :castle3}
    :castle3 {:desc "As you walk across the corridor, you hear strange noises, pops and sudden bangs. When you reach the end, you enter a lavish room with 
@@ -243,7 +250,10 @@
   (assoc state :done true))
 
 (defn next_state [state]
-  (assoc-in state [:adventurer :location] (get-in state [:rooms (-> state :adventurer :location) :next])))
+  (cond (= (get-in state [:rooms (get-in state [:adventurer :location]) :expected_inventory]) (get-in state [:adventurer :inventory]))
+        (assoc-in state [:adventurer :location] (get-in state [:rooms (-> state :adventurer :location) :next]))
+        :else (do (println "Examine and take this locations items before moving on.")
+                  state)))
 
 (defn riddler
   [monster]
