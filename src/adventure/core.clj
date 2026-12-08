@@ -262,14 +262,14 @@
   (println (str " " (get-in state [:items :boobytrap1 :desc])))
   (let [line (canonicalize (read-line))]
     (cond
-      (= line :throw) (do 
+      (= line (mapv keyword [:throw])) (do 
                         (println "The bow's voice speaks again. 'Throw the stone at the block with the calla lily.' When you 
                                   hesitate, not knowing what a calla lily looks like, an image appears in your head. You
                                   jump, not liking how much access this bow has to your mind. A white, goblet-like flower
                                   appears, with flared, asymmetrical edges. You throw the stone at the matching stone.
-                                  'Now you may move freely,' the bow says. You move deeper into the castle.")
-                        (next_state state))
-      (= line :move) (do 
+                                  'Now you may move freely,' the bow says. Type 'next' to move deeper into the castle.")
+                        state)
+      (= line (mapv keyword [:move])) (do 
                        (println "You start walking forward. Immediately a thick gas envelops you. You start to choke. Your eyes water
                           and you feel black creeping into the edges of your vision. Your throat burns as you cough
                           uncontrollably. You feel the ground tilt underneath you. You hit a hard surface. Vaguely, you
@@ -284,9 +284,16 @@
   [state]
   (let [location (get-in state [:adventurer :location])
         room (get-in state [:rooms location])]
+    
+    (println location)
     (cond
       (contains? (get-in state [:adventurer :seen]) location) state
-      (not (contains? (get-in state [:adventurer :seen]) location))
+      (= location :castle1) (do (println (str " " (:desc room))) 
+                                (booby_trap_1 state))
+      (= location :castle2) (do (println (str " " (:desc room)))
+                                (booby_trap_2 state))
+
+      :else
       (do (println (str " " (:desc room)))
           (when-not (nil? (:monster room))
             (println)
@@ -295,9 +302,8 @@
             (println)
             (riddler (get-in state [:monsters (:monster room)])))
           (println)
-          (update-in state [:adventurer :seen] conj location))
-      (= location :castle1) (booby_trap_1 state)
-      (= location :castle2) (booby_trap_2 state))))
+          (update-in state [:adventurer :seen] conj location)) 
+      )))
 
 (defn examine [state object]
   (let [obj (get-in state [:items (first object)])]
@@ -356,19 +362,19 @@
 (defn -main
   "Initialize the adventure.  Run with `clojure -M:run`."
   [& args]
-  (loop [state init-state]
+  (loop [state init-state] 
     (let [state (status state)
-          _ (println "What do you want to do?")
-          _ (print "> ")
-          _ (flush)
-          line (read-line)]
-      (if (nil? line)                   ; end of input (Ctrl+D)
-        (quit state)
-
-
-        (let [new-state (respond state (canonicalize line))]
-
-          (when-not (:done new-state)
-            (recur (update-in new-state [:adventurer :tick] inc))))))))
+            _ (println "What do you want to do?")
+            _ (print "> ")
+            _ (flush)
+            line (read-line)]
+        (if (nil? line)                   ; end of input (Ctrl+D)
+          (quit state)
+    
+    
+          (let [new-state (respond state (canonicalize line))]
+    
+            (when-not (:done new-state)
+              (recur (update-in new-state [:adventurer :tick] inc))))))))
 
 (-main)
