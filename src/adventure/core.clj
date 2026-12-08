@@ -66,12 +66,12 @@
               :next :castle1}
    :castle1 {:desc "You walk through the door of the castle and enter a large, elaborate foyer. Crystal chandeliers fill the ceiling
                    and the black wallpaper is accented with gold and jewels. The marble floor beneath you echoes with your
-                   footsteps. You walk up the spiraling staircase in the center of the room."
+                   footsteps. You walk up the spiraling staircase in the center of the room. You ascend step after step, the staircase slowly narrowing until you can barely make your way up. Finally 
+                    you reach a landing."
              :title "in the entrance of the castle"
              :trap #{:boobytrap1}
              :next :castle2}
-   :castle2 {:desc "You ascend step after step, the staircase slowly narrowing until you can barely make your way up. Finally 
-                    you reach a landing."
+   :castle2 {:desc "The walls around you are lavish, decorated with paintings, sculptures, and jeweled, polished artifacts."
              :title "in the middle of the castle"
              :trap #{:boobytrap2}
              :next :castle3}
